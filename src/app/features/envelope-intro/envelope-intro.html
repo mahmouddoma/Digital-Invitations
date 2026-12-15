@@ -1,0 +1,589 @@
+<div
+  class="intro-root"
+  [attr.data-state]="state()"
+  [class.is-ready]="assetsReady()"
+  [class.is-completed]="isIntroCompleted()"
+  [class.is-reduced-motion]="reducedMotion()"
+  [class.is-dragging]="isDraggingSeal()"
+>
+  <!-- Shared SVG geometry, directional paper-edge gradients, and organic blind-deboss filters -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Subtle soft blur for authentic cotton-pulp blind letterpress debossing -->
+      <filter id="dawa-deboss-soft" x="-8%" y="-8%" width="116%" height="116%">
+        <feGaussianBlur stdDeviation="0.55" />
+      </filter>
+
+      <!-- Pointed Baronial outer flap (apex at bottom, softly rounded hand-cut tip) -->
+      <clipPath id="dawa-flap-outer-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0,0 L 1,0 L 0.532,0.958 Q 0.5,1 0.468,0.958 Z" />
+      </clipPath>
+
+      <!-- Pointed Baronial inner flap (apex at top so after local rotateX(180deg) + open rotateX(180deg) it stands upright) -->
+      <clipPath id="dawa-flap-inner-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0.468,0.042 Q 0.5,0 0.532,0.042 L 1,1 L 0,1 Z" />
+      </clipPath>
+
+      <!-- Inset watercolor liner shape leaving authentic blush cotton margin along flap edges -->
+      <clipPath id="dawa-liner-inset-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0.478,0.11 Q 0.5,0.082 0.522,0.11 L 0.938,0.996 L 0.062,0.996 Z" />
+      </clipPath>
+
+      <!-- Refined Baronial bottom folded pocket flap with crisp couture plateau -->
+      <clipPath id="dawa-pocket-bottom-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0,1 L 0.392,0.455 Q 0.442,0.405 0.5,0.405 Q 0.558,0.405 0.608,0.455 L 1,1 Z" />
+      </clipPath>
+
+      <!-- Left & right side folded flaps -->
+      <clipPath id="dawa-pocket-left-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0,0 L 0.515,0.52 L 0,1 Z" />
+      </clipPath>
+      <clipPath id="dawa-pocket-right-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 1,0 L 0.485,0.52 L 1,1 Z" />
+      </clipPath>
+
+      <!-- Directional top-left sunlit paper bevel gradients -->
+      <linearGradient id="dawa-pocket-edge-light" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="rgba(255, 250, 245, 0.52)" />
+        <stop offset="42%" stop-color="rgba(255, 248, 242, 0.56)" />
+        <stop offset="60%" stop-color="rgba(255, 245, 238, 0.24)" />
+        <stop offset="100%" stop-color="rgba(255, 242, 235, 0.1)" />
+      </linearGradient>
+
+      <linearGradient id="dawa-pocket-edge-shadow" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="rgba(116, 56, 46, 0.1)" />
+        <stop offset="48%" stop-color="rgba(112, 52, 44, 0.22)" />
+        <stop offset="100%" stop-color="rgba(96, 44, 38, 0.32)" />
+      </linearGradient>
+
+      <linearGradient id="dawa-flap-edge-light" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="rgba(255, 250, 245, 0.56)" />
+        <stop offset="50%" stop-color="rgba(255, 246, 240, 0.36)" />
+        <stop offset="100%" stop-color="rgba(255, 240, 232, 0.12)" />
+      </linearGradient>
+
+      <!-- Hot-stamped metallic gold foil gradient for 4-sided card filigree frame -->
+      <linearGradient id="dawa-card-gold-foil" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#A8824B" />
+        <stop offset="24%" stop-color="#DFC492" />
+        <stop offset="48%" stop-color="#B0874E" />
+        <stop offset="72%" stop-color="#E7CFA1" />
+        <stop offset="100%" stop-color="#9A733E" />
+      </linearGradient>
+
+      <!-- Delicate blind-debossed olive/laurel sprig for bottom pocket flap (matches brand reference) -->
+      <g id="dawa-pocket-sprig">
+        <path
+          d="M 88,388 C 122,358 158,324 200,276"
+          fill="none"
+          stroke-width="1.55"
+          stroke-linecap="round"
+        />
+        <path d="M 106,371 C 99,359 104,344 115,340 C 117,352 113,365 106,371 Z" />
+        <path d="M 118,360 C 130,359 143,353 148,342 C 136,340 125,348 118,360 Z" />
+        <path d="M 134,342 C 127,328 133,312 145,308 C 147,321 142,334 134,342 Z" />
+        <path d="M 147,330 C 159,329 172,322 177,310 C 165,309 154,318 147,330 Z" />
+        <path d="M 162,312 C 156,298 162,284 173,280 C 175,292 170,304 162,312 Z" />
+        <path d="M 176,298 C 187,297 198,290 203,280 C 192,279 182,287 176,298 Z" />
+        <path d="M 189,283 C 186,272 191,262 200,259 C 201,269 196,278 189,283 Z" />
+      </g>
+
+      <!-- Delicate blind-debossed botanical laurel vine for top outer flap -->
+      <g id="dawa-flap-sprig">
+        <path
+          d="M 78,24 C 124,66 178,120 250,196"
+          fill="none"
+          stroke-width="1.65"
+          stroke-linecap="round"
+        />
+        <path d="M 104,47 C 118,41 135,45 144,55 C 131,61 115,58 104,47 Z" />
+        <path d="M 118,62 C 111,76 113,93 123,103 C 130,90 128,74 118,62 Z" />
+        <path d="M 142,87 C 157,81 175,86 185,97 C 171,103 154,99 142,87 Z" />
+        <path d="M 157,102 C 150,117 152,134 163,145 C 171,132 169,115 157,102 Z" />
+        <path d="M 183,129 C 198,123 215,129 224,141 C 210,147 194,141 183,129 Z" />
+        <path d="M 197,144 C 191,158 193,174 203,184 C 211,171 208,156 197,144 Z" />
+        <path d="M 220,168 C 232,164 246,169 253,179 C 241,184 229,179 220,168 Z" />
+        <path d="M 236,184 C 234,194 238,204 246,209 C 250,200 246,190 236,184 Z" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Full-Screen Revealed Invitation Cover -->
+  <div
+    #coverStage
+    class="cover-stage"
+    [class.is-active]="isIntroCompleted()"
+    [attr.aria-hidden]="!isCoverRevealed()"
+  >
+    <app-invitation-cover
+      [config]="config()"
+      [revealed]="isCoverRevealed()"
+      [reducedMotion]="reducedMotion()"
+    />
+
+    @if (isIntroCompleted()) {
+      <button
+        type="button"
+        class="replay-envelope-btn"
+        aria-label="Replay envelope opening animation"
+        (click)="onReplayEnvelope()"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M3 12a9 9 0 1 0 2.64-6.36L3 8.28M3 3v5.28h5.28"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Replay</span>
+      </button>
+    }
+  </div>
+
+  <!-- Editorial Sunlit Linen Tabletop Stage -->
+  <section
+    #introBackdrop
+    class="envelope-intro-stage"
+    [class.is-finished]="isIntroCompleted()"
+    [attr.aria-hidden]="isIntroCompleted()"
+    aria-label="Wedding invitation envelope"
+    (pointermove)="onStagePointerMove($event)"
+    (pointerleave)="onStagePointerLeave()"
+  >
+    <!-- Sunlit raw linen flat-lay tabletop + drifting villa window foliage shadow (gobo) -->
+    <div class="tabletop-surface" aria-hidden="true">
+      <img
+        class="tabletop-image"
+        [src]="assets.linenTabletop"
+        alt=""
+        width="1536"
+        height="1024"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="tabletop-sunlight-wash"></div>
+
+      <!-- Soft dappled morning sunlight & olive-branch window shadow gently breathing across the linen -->
+      <div class="tabletop-gobo-shadow">
+        <svg viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice" fill="none">
+          <g fill="#462820" opacity="0.24">
+            <path d="M -80,-40 Q 220,140 480,360 Q 520,395 505,408 Q 210,185 -100,10 Z" />
+            <ellipse cx="145" cy="110" rx="88" ry="26" transform="rotate(-24 145 110)" />
+            <ellipse cx="268" cy="164" rx="94" ry="24" transform="rotate(14 268 164)" />
+            <ellipse cx="206" cy="236" rx="86" ry="25" transform="rotate(-42 206 236)" />
+            <ellipse cx="352" cy="244" rx="92" ry="23" transform="rotate(8 352 244)" />
+            <ellipse cx="308" cy="316" rx="82" ry="22" transform="rotate(-36 308 316)" />
+            <ellipse cx="436" cy="336" rx="76" ry="21" transform="rotate(20 436 336)" />
+            <path d="M 920,-60 Q 820,180 710,360 Q 726,374 742,356 Q 858,184 965,-40 Z" />
+            <ellipse cx="875" cy="112" rx="76" ry="21" transform="rotate(32 875 112)" />
+            <ellipse cx="798" cy="204" rx="82" ry="22" transform="rotate(-18 798 204)" />
+            <ellipse cx="755" cy="296" rx="68" ry="19" transform="rotate(26 755 296)" />
+            <path d="M 1240,860 Q 980,960 760,1180 L 820,1220 Q 1030,1020 1260,920 Z" />
+            <ellipse cx="1010" cy="965" rx="96" ry="26" transform="rotate(-28 1010 965)" />
+            <ellipse cx="912" cy="1058" rx="84" ry="23" transform="rotate(18 912 1058)" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="tabletop-vignette"></div>
+    </div>
+
+    <!-- Discreet Editorial Header Brand Mark -->
+    <header #brandMark class="brand-mark" aria-hidden="true">
+      <span class="brand-wordmark">{{ config().brand }}</span>
+      <span class="brand-subtitle">{{ config().collection }}</span>
+    </header>
+
+    <!-- Discreet Tactile Foley Audio Mute Toggle -->
+    @if (!isIntroCompleted() && !reducedMotion()) {
+      <button
+        type="button"
+        class="foley-toggle-btn"
+        [attr.aria-pressed]="foleyMuted()"
+        [attr.aria-label]="foleyMuted() ? 'Unmute paper sound effects' : 'Mute paper sound effects'"
+        (click)="onToggleFoleyMute($event)"
+      >
+        @if (foleyMuted()) {
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M11 5L6 9H2v6h4l5 4V5zM22 9l-6 6M16 9l6 6"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        } @else {
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        }
+      </button>
+    }
+
+    <!-- Ambient Blush Rose Petals with True Tabletop & Foreground Depth-of-Field -->
+    <div class="ambient-petals" aria-hidden="true">
+      <img #petalOne class="petal petal-one" [src]="assets.petalOne" alt="" width="57" height="44" />
+      <img #petalTwo class="petal petal-two" [src]="assets.petalTwo" alt="" width="55" height="51" />
+      <img #petalThree class="petal petal-three" [src]="assets.petalOne" alt="" width="57" height="44" />
+    </div>
+
+    <!-- 3D Physical Envelope Centerpiece -->
+    <div class="envelope-scene-viewport">
+      <div #envelopeStage class="envelope-perspective">
+        <div #envelopeTilt class="envelope-tilt-rig">
+          <!-- Accessible full-envelope click, keyboard & drag-to-unseal trigger -->
+          <button
+            type="button"
+            class="envelope-trigger"
+            [disabled]="!canTrigger()"
+            [attr.tabindex]="isIntroCompleted() ? -1 : 0"
+            [attr.aria-label]="openAriaLabel()"
+            (click)="onTriggerClick()"
+            (pointerdown)="onTriggerPointerDown($event)"
+            (pointermove)="onTriggerPointerMove($event)"
+            (pointerup)="onTriggerPointerUp($event)"
+            (pointercancel)="onTriggerPointerCancel()"
+          >
+            <span class="sr-only">{{ config().tapHint }}</span>
+          </button>
+
+          <!-- Realistic Two-Tier Directional Studio Shadow on Linen Tabletop -->
+          <div #envelopeGroundShadow class="envelope-ground-shadow" aria-hidden="true"></div>
+
+          <!-- Soft ground shadow cast onto the linen behind the fully opened top flap -->
+          <div #flapOpenGroundShadow class="flap-open-ground-shadow" aria-hidden="true"></div>
+
+          <!-- Physical 350gsm Cotton Envelope Body -->
+          <div class="envelope-body">
+            <!-- LAYER 1: Interior Back Wall + Lake Como Watercolor Liner Base + Cavity AO -->
+            <div #envBack class="env-back" aria-hidden="true">
+              <img
+                class="paper-texture-fill paper-grain-back"
+                [src]="assets.blushPaper"
+                alt=""
+                fetchpriority="high"
+                decoding="sync"
+              />
+              <!-- Seamless lower continuation of the watercolor lakeside envelope liner -->
+              <div class="env-back-liner">
+                <img
+                  class="liner-artwork liner-artwork-back"
+                  [src]="assets.villaLiner"
+                  alt=""
+                  fetchpriority="high"
+                  decoding="async"
+                />
+                <!-- Matte cotton paper tooth blended into the watercolor print -->
+                <img
+                  class="liner-paper-tooth"
+                  [src]="assets.paperTexture"
+                  alt=""
+                  decoding="async"
+                />
+                <div class="env-back-liner-vignette"></div>
+              </div>
+              <div #pocketInnerShadow class="pocket-inner-shadow"></div>
+            </div>
+
+            <!-- LAYER 2: Heavyweight 600gsm Ivory Cotton Invitation Card (Non-Scaling Hot Gold Foil + Letterpress Ink) -->
+            <div
+              #cardSlot
+              class="env-card-slot"
+              [class.card-above-pocket]="isCardAbovePocket()"
+              aria-hidden="true"
+            >
+              <div #cardSheet class="invitation-card-sheet">
+                <!-- Authentic 600gsm cotton stock texture -->
+                <img
+                  class="card-cotton-stock"
+                  [src]="assets.ivoryPaper"
+                  alt=""
+                  loading="eager"
+                  decoding="async"
+                />
+                <!-- Whisper-soft radial atmospheric warmth (no muddy corner bleed) -->
+                <div class="card-paper-warmth"></div>
+
+                <!-- Bespoke 4-sided hot-stamped gold foil hairline filigree frame -->
+                <svg
+                  class="card-gold-frame"
+                  viewBox="0 0 440 310"
+                  preserveAspectRatio="none"
+                  fill="none"
+                >
+                  <!-- Outer hairline with notched luxury corners -->
+                  <path
+                    d="M 24,14 H 416 Q 422,22 426,24 V 286 Q 422,288 416,296 H 24 Q 18,288 14,286 V 24 Q 18,22 24,14 Z"
+                    stroke="url(#dawa-card-gold-foil)"
+                    stroke-width="1.15"
+                    vector-effect="non-scaling-stroke"
+                    opacity="0.88"
+                  />
+                  <!-- Inner hairline -->
+                  <path
+                    d="M 29,20 H 411 Q 416,26 420,29 V 281 Q 416,284 411,290 H 29 Q 24,284 20,281 V 29 Q 24,26 29,20 Z"
+                    stroke="url(#dawa-card-gold-foil)"
+                    stroke-width="0.65"
+                    vector-effect="non-scaling-stroke"
+                    opacity="0.58"
+                  />
+                </svg>
+
+                <!-- Centered aspect-preserved top & bottom gold foil filigree crests (never stretch!) -->
+                <svg class="card-crest card-crest-top" viewBox="0 0 80 20" fill="none">
+                  <path
+                    d="M 8,11 Q 26,3 40,13 Q 54,3 72,11 M 31,15 Q 40,6 49,15"
+                    stroke="url(#dawa-card-gold-foil)"
+                    stroke-width="1.1"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="40" cy="6.5" r="1.45" fill="#B89056" />
+                </svg>
+                <svg class="card-crest card-crest-bottom" viewBox="0 0 80 20" fill="none">
+                  <path
+                    d="M 8,9 Q 26,17 40,7 Q 54,17 72,9 M 31,5 Q 40,14 49,5"
+                    stroke="url(#dawa-card-gold-foil)"
+                    stroke-width="1.1"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="40" cy="13.5" r="1.45" fill="#B89056" />
+                </svg>
+
+                <!-- Letterpress typography pressed physically INTO the 600gsm cotton fibers -->
+                <div class="card-letterpress-content">
+                  <span class="mini-eyebrow">{{ config().eyebrow }}</span>
+                  <span class="mini-names">
+                    <span class="mini-name-line">{{ config().partnerOne }}</span>
+                    <span class="mini-amp">{{ config().ampersand }}</span>
+                    <span class="mini-name-line">{{ config().partnerTwo }}</span>
+                  </span>
+                  <img
+                    class="mini-ornament"
+                    [src]="assets.goldOrnament"
+                    alt=""
+                    width="600"
+                    height="92"
+                  />
+                  <span class="mini-date">{{ config().dateDisplay }}</span>
+                </div>
+
+                <!-- Fine cotton paper fiber pass over the ink so letters sit inside the paper grain -->
+                <img
+                  class="card-ink-fiber-overlay"
+                  [src]="assets.paperTexture"
+                  alt=""
+                  decoding="async"
+                />
+                <!-- Soft paper bevel rim highlight -->
+                <div class="card-cotton-bevel"></div>
+                <div #cardSheen class="card-gilded-sheen"></div>
+              </div>
+            </div>
+
+            <!-- LAYER 3: Folded 350gsm Blush Cotton Front Pocket (Distinct Plane Grain + Soft Blind Debossing) -->
+            <div #envPocket class="env-pocket" aria-hidden="true">
+              <!-- Tight contact occlusion right along the inner pocket mouth where the card slides out -->
+              <div class="pocket-mouth-shadow"></div>
+
+              <!-- Left folded side flap (catches morning top-left light) -->
+              <div class="pocket-flap-wrap pocket-left-wrap">
+                <div class="pocket-flap pocket-left">
+                  <img class="paper-texture-fill paper-grain-left" [src]="assets.blushPaper" alt="" />
+                  <div class="paper-shade pocket-left-shade"></div>
+                </div>
+              </div>
+
+              <!-- Right folded side flap (flipped grain + subtle shadow-side tone) -->
+              <div class="pocket-flap-wrap pocket-right-wrap">
+                <div class="pocket-flap pocket-right">
+                  <img class="paper-texture-fill paper-grain-right" [src]="assets.blushPaper" alt="" />
+                  <div class="paper-shade pocket-right-shade"></div>
+                </div>
+              </div>
+
+              <!-- Bottom Baronial folded flap with tight contact AO + directional shadow onto side flaps -->
+              <div class="pocket-flap-wrap pocket-bottom-wrap">
+                <div class="pocket-flap pocket-bottom">
+                  <img class="paper-texture-fill paper-grain-bottom" [src]="assets.blushPaper" alt="" />
+                  <div class="paper-shade pocket-bottom-shade"></div>
+
+                  <!-- Directional die-cut cotton paper bevel & organic cotton-pressed blind debossing -->
+                  <svg
+                    class="emboss-overlay"
+                    viewBox="0 0 600 416"
+                    preserveAspectRatio="none"
+                    fill="none"
+                  >
+                    <!-- Soft directional die-cut paper fiber catchlight along bottom flap lip -->
+                    <path
+                      d="M 2,415 L 235,190 Q 265,168 300,168 Q 335,168 365,190 L 598,415"
+                      stroke="url(#dawa-pocket-edge-light)"
+                      stroke-width="1.35"
+                      fill="none"
+                    />
+                    <path
+                      d="M 4,416 L 236,192 Q 266,170 300,170 Q 334,170 364,192 L 596,416"
+                      stroke="url(#dawa-pocket-edge-shadow)"
+                      stroke-width="1.15"
+                      fill="none"
+                    />
+
+                    <!-- Left blind-debossed botanical sprig (recessed cotton-pulp shadow + sunlit edge) -->
+                    <g filter="url(#dawa-deboss-soft)">
+                      <use href="#dawa-pocket-sprig" class="emboss-shadow" transform="translate(1.1, 1.35)" />
+                      <use href="#dawa-pocket-sprig" class="emboss-highlight" transform="translate(-0.75, -0.85)" />
+                    </g>
+                    <use href="#dawa-pocket-sprig" class="emboss-rim" transform="translate(-0.4, -0.45)" />
+
+                    <!-- Right mirrored blind-debossed botanical sprig (consistent top-left sunlight!) -->
+                    <g transform="translate(600, 0) scale(-1, 1)">
+                      <g filter="url(#dawa-deboss-soft)">
+                        <use href="#dawa-pocket-sprig" class="emboss-shadow" transform="translate(-1.1, 1.35)" />
+                        <use href="#dawa-pocket-sprig" class="emboss-highlight" transform="translate(0.75, -0.85)" />
+                      </g>
+                      <use href="#dawa-pocket-sprig" class="emboss-rim" transform="translate(0.4, -0.45)" />
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Dynamic shadow cast by the closed top flap onto the front pocket -->
+              <div #flapCastShadow class="flap-cast-shadow-on-pocket"></div>
+
+              <!-- Wax seal soft directional cast shadow on the pocket beneath the flap tip -->
+              <div #waxSealShadow class="wax-seal-shadow"></div>
+            </div>
+
+            <!-- LAYER 4: Two-Sided 3D Pointed Top Flap (Wax Seal Adheres Physically to Outer Tip!) -->
+            <div
+              #envFlapWrapper
+              class="env-flap-wrapper"
+              [class.flap-behind]="isFlapBehindCard()"
+              aria-hidden="true"
+            >
+              <div #flapRotator class="flap-rotator">
+                <!-- Outer Front Face: Handmade Blush Cotton + Blind-Debossed Vines + Physical MA Wax Seal -->
+                <div class="flap-face flap-face-outer">
+                  <div class="flap-outer-shadow-wrap">
+                    <div class="flap-outer-surface">
+                      <img
+                        class="paper-texture-fill paper-grain-flap"
+                        [src]="assets.blushPaper"
+                        alt=""
+                        fetchpriority="high"
+                        decoding="sync"
+                      />
+                      <div class="flap-top-crease"></div>
+
+                      <!-- Botanical Blind Debossing & Directional Cut-Edge Bevel along V-flap -->
+                      <svg
+                        class="emboss-overlay"
+                        viewBox="0 0 600 266"
+                        preserveAspectRatio="none"
+                        fill="none"
+                      >
+                        <path
+                          d="M 2,1 L 281,255 Q 300,265 319,255 L 598,1"
+                          stroke="url(#dawa-flap-edge-light)"
+                          stroke-width="1.35"
+                          fill="none"
+                        />
+                        <path
+                          d="M 5,1 L 282,253 Q 300,263 318,253 L 595,1"
+                          stroke="rgba(116, 56, 46, 0.2)"
+                          stroke-width="1.05"
+                          fill="none"
+                        />
+
+                        <!-- Left upper blind-debossed botanical laurel vine -->
+                        <g filter="url(#dawa-deboss-soft)">
+                          <use href="#dawa-flap-sprig" class="emboss-shadow" transform="translate(1.1, 1.35)" />
+                          <use href="#dawa-flap-sprig" class="emboss-highlight" transform="translate(-0.75, -0.85)" />
+                        </g>
+                        <use href="#dawa-flap-sprig" class="emboss-rim" transform="translate(-0.4, -0.45)" />
+
+                        <!-- Right mirrored blind-debossed botanical laurel vine -->
+                        <g transform="translate(600, 0) scale(-1, 1)">
+                          <g filter="url(#dawa-deboss-soft)">
+                            <use href="#dawa-flap-sprig" class="emboss-shadow" transform="translate(-1.1, 1.35)" />
+                            <use href="#dawa-flap-sprig" class="emboss-highlight" transform="translate(0.75, -0.85)" />
+                          </g>
+                          <use href="#dawa-flap-sprig" class="emboss-rim" transform="translate(0.4, -0.45)" />
+                        </g>
+                      </svg>
+
+                      <!-- Dynamic studio lighting sweep & fold shade -->
+                      <div #flapLightSheen class="flap-light-sheen"></div>
+                      <div #flapOuterShade class="flap-outer-shade"></div>
+                    </div>
+                  </div>
+
+                  <!-- Sculpted Burgundy MA Wax Seal adhered physically to the V-tip of the outer flap -->
+                  <div class="flap-seal-anchor">
+                    <div #waxSeal class="wax-seal-holder">
+                      <img
+                        class="wax-seal-image"
+                        [src]="assets.waxSeal"
+                        alt=""
+                        width="206"
+                        height="195"
+                        fetchpriority="high"
+                        decoding="sync"
+                      />
+                      <div #waxSealGlint class="wax-seal-glint"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Inner Back Face: Revealed when unfolded! Italian Lake Como Villa & Bougainvillea Watercolor Liner -->
+                <div class="flap-face flap-face-inner">
+                  <div class="flap-inner-surface">
+                    <!-- Blush cotton border framing the watercolor liner -->
+                    <img class="paper-texture-fill paper-grain-flap-inner" [src]="assets.blushPaper" alt="" />
+                    <div class="flap-inner-border-shade"></div>
+
+                    <!-- Hand-glued inset watercolor liner with matte cotton tooth -->
+                    <div class="flap-liner-inset">
+                      <img
+                        class="liner-artwork liner-artwork-flap"
+                        [src]="assets.villaLiner"
+                        alt=""
+                        fetchpriority="high"
+                        decoding="async"
+                      />
+                      <img
+                        class="liner-paper-tooth"
+                        [src]="assets.paperTexture"
+                        alt=""
+                        decoding="async"
+                      />
+                      <div class="flap-liner-crease-shadow"></div>
+                    </div>
+
+                    <div #flapInnerShade class="flap-inner-shade"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Discreet Whisper-Quiet Invitation Prompt -->
+    <div #interactionHint class="layer-hint" aria-hidden="true">
+      <span class="hint-line"></span>
+      <span class="hint-text">{{ config().tapHint }}</span>
+      <span class="hint-line"></span>
+    </div>
+  </section>
+</div>
