@@ -413,9 +413,9 @@ export const DEFAULT_WEDDING_INVITATION_CONFIG: WeddingInvitationConfig = {
   },
   music: {
     enabled: true,
-    src: null,
-    builtInPrelude: 'canon-romance',
-    trackTitle: 'Blush Romance — Piano & Cello Prelude',
+    src: 'assets/audio/wedding-music.mp3',
+    builtInPrelude: null,
+    trackTitle: 'Wedding Invitation Music',
   },
   assets: STATIONERY_ASSETS,
 };

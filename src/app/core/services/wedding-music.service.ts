@@ -135,8 +135,13 @@ export class WeddingMusicService {
 
       this.audioEl.volume = 0;
       await this.audioEl.play();
+      if (this.userPaused()) {
+        this.audioEl.pause();
+        this.isPlaying.set(false);
+        return false;
+      }
       this.isPlaying.set(true);
-      this.fadeAudioElementVolume(0.52, 2200);
+      this.fadeAudioElementVolume(0.8, 800);
       return true;
     } catch {
       this.isPlaying.set(false);
