@@ -14,7 +14,7 @@ export interface InvitationCoverConfig {
 }
 
 export const DEFAULT_INVITATION_CONFIG: InvitationCoverConfig = {
-  brand: 'DAWA',
+  brand: 'd3wa | دعوة',
   collection: 'Blush Romance',
   eyebrow: 'THE WEDDING OF',
   partnerOne: 'Malak',

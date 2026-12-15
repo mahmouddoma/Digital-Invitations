@@ -234,7 +234,7 @@ export const STATIONERY_ASSETS: StationeryAssetPaths = {
 
 export const DEFAULT_WEDDING_INVITATION_CONFIG: WeddingInvitationConfig = {
   brand: {
-    name: 'DAWA',
+    name: 'd3wa | دعوة',
     collection: 'Blush Romance',
     footerTagline: 'Bespoke Digital Wedding Stationery',
     showFooterBrand: true,

@@ -310,11 +310,12 @@ import { ScrollRevealDirective } from '../../../shared/directives/scroll-reveal.
     }
 
     .colophon-brand {
-      font-family: var(--font-serif);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.36em;
-      padding-inline-start: 0.36em;
+      font-family: var(--font-brand);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      direction: ltr;
+      unicode-bidi: isolate;
     }
 
     .colophon-collection {
