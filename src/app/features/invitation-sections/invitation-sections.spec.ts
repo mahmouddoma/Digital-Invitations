@@ -85,7 +85,7 @@ describe('InvitationSections & interactive wedding sections', () => {
     expect(mapsLink?.href).toContain('maps.google.com');
   });
 
-  it('shows MusicControl when prelude or audio source is enabled and hides it when disabled', () => {
+  it('shows MusicControl when audio source is enabled and hides it when disabled', () => {
     TestBed.configureTestingModule({
       imports: [MusicControl],
     });
@@ -94,8 +94,7 @@ describe('InvitationSections & interactive wedding sections', () => {
     fixture.componentRef.setInput('config', {
       enabled: false,
       src: null,
-      builtInPrelude: null,
-      trackTitle: 'Wedding Prelude',
+      trackTitle: 'Wedding Invitation Music',
     });
     fixture.detectChanges();
 

@@ -166,10 +166,8 @@ export interface ClosingConfig {
 
 export interface MusicConfig {
   readonly enabled: boolean;
-  /** Optional local legally licensed MP3/OGG path (e.g. 'assets/audio/wedding-prelude.mp3'). */
+  /** Local MP3/OGG path (e.g. 'assets/audio/wedding-music.mp3'). */
   readonly src: string | null;
-  /** Built-in romantic Piano & Cello instrumental prelude used when enabled without an external file. */
-  readonly builtInPrelude?: 'canon-romance' | null;
   readonly trackTitle: string;
 }
 
@@ -414,7 +412,6 @@ export const DEFAULT_WEDDING_INVITATION_CONFIG: WeddingInvitationConfig = {
   music: {
     enabled: true,
     src: 'assets/audio/wedding-music.mp3',
-    builtInPrelude: null,
     trackTitle: 'Wedding Invitation Music',
   },
   assets: STATIONERY_ASSETS,
